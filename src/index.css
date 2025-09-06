@@ -1,0 +1,258 @@
+/* src/index.css — Tailwind v4 */
+@import "tailwindcss";
+
+/* ============ Base (Light mode stays default) ============ */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: block;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* خلفية افتراضية للّيت مود */
+:root {
+  --app-bg: #f8fafc;
+}
+body {
+  background: var(--app-bg);
+  color: #111827;
+}
+
+/* روابط */
+a {
+  font-weight: 500;
+  text-decoration: inherit;
+  color: inherit;
+}
+
+/* أزرار عامة */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* ============ Dark Mode ============ */
+.dark body {
+  background: #0b1220;
+  color: #f3f4f6;
+}
+
+/* خلفيات */
+.dark :where(.bg-white) {
+  background-color: #111827 !important;
+  color: white;
+}
+.dark :where(.bg-gray-50) {
+  background-color: #111827 !important;
+}
+.dark :where(.bg-gray-100) {
+  background-color: #1f2937 !important;
+}
+
+/* Borders */
+.dark :where(.border-gray-200) {
+  border-color: #1f2937 !important;
+}
+.dark :where(.border-gray-300) {
+  border-color: #374151 !important;
+}
+
+/* نصوص */
+.dark :where(.text-gray-900) {
+  color: #f3f4f6 !important;
+}
+.dark :where(.text-gray-800) {
+  color: #f3f4f6 !important;
+}
+.dark :where(.text-gray-700) {
+  color: #d1d5db !important;
+}
+.dark :where(.text-gray-600) {
+  color: #d1d5db !important;
+}
+
+/* Placeholder */
+.dark :where(.placeholder-gray-500)::placeholder {
+  color: #9ca3af !important;
+}
+
+/* ============ Hover (Buttons only) ============ */
+.dark button:hover,
+.dark label:hover {
+  background-color: #1f2937 !important; /* slate-800 */
+  border-color: #374151 !important; /* slate-700 */
+  color: #f3f4f6 !important;
+}
+
+/* ✅ منع التابز من التأثر */
+.dark .tabs-wrap button:hover {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: inherit !important;
+}
+
+/* Mood pills */
+.dark :where(.bg-purple-100) {
+  background-color: rgba(168, 85, 247, 0.18) !important;
+}
+.dark :where(.hover\:bg-purple-50:hover) {
+  background-color: rgba(168, 85, 247, 0.12) !important;
+}
+.dark :where(.text-purple-700) {
+  color: #c4b5fd !important;
+}
+.dark :where(.border-purple-400) {
+  border-color: #a78bfa !important;
+}
+
+/* Focus للأزرار */
+.dark :where(button:focus, button:focus-visible) {
+  outline:transparent !important;
+  outline-offset: 2px;
+}
+
+/* ============ Sidebar ============ */
+.dark aside {
+  color: #e5e7eb;
+}
+.dark aside svg {
+  color: #e5e7eb !important;
+}
+.dark aside :where(.bg-white, .bg-gray-50, .bg-gray-100) {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+}
+.dark aside :where(.active, [aria-current="page"]) {
+  background-color: #f97316 !important;
+  color: #ffffff !important;
+  border-color: #f97316 !important;
+  border-radius: 0.5rem;
+}
+.dark aside :where(.active, [aria-current="page"]) svg {
+  color: #ffffff !important;
+}
+
+.dark aside a:hover,
+.dark aside button:hover,
+.dark aside:where(.nav-item, .sidebar-item):hover {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+}
+
+/* Utilities */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+.tabs-wrap {
+  background: #eef3f8;
+}
+.dark .tabs-wrap {
+  background: #0b1220 !important;
+}
+.scroll-clip {
+  overflow: hidden;
+}
+.scroll-area {
+  height: 100%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scroll-area::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.message-text {
+  color: black;
+}
+
+.dark .message-text {
+  color: white
+}
+
+/* ============ Search input ============ */
+@layer components {
+  .search-input {
+    @apply bg-white text-gray-900 placeholder-gray-500
+           border border-gray-200 shadow-sm;
+  }
+  .dark .search-input {
+    @apply bg-[#1A1D24] text-white/90 placeholder-white/40 border-gray-700;
+  }
+  .search-icon {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500;
+  }
+  .dark .search-icon {
+    @apply text-gray-400;
+  }
+}
+
+/* ============ Composer (message bar) ============ */
+@layer components {
+  /* الحاوية */
+  .composer {
+    @apply w-full flex items-center gap-2 rounded-2xl p-2;
+    @apply bg-white dark:bg-[#0f141c];
+    @apply ring-1 ring-gray-200 dark:ring-[#212734];
+  }
+
+  /* حقل الكتابة */
+  .composer-input {
+    @apply flex-1 bg-transparent outline-none rounded-xl px-3 py-2;
+    @apply text-gray-900 placeholder-gray-500; /* Light */
+    @apply dark:text-white/90 dark:placeholder-white/60; /* Dark */
+    caret-color: #111827; /* Light caret */
+  }
+  .dark .composer-input {
+    caret-color: #ffffff;
+  } /* Dark caret */
+
+  /* أيقونات */
+  .composer-icon {
+    @apply h-5 w-5 shrink-0 text-gray-500 dark:text-gray-400;
+  }
+
+  /* إبراز أثناء الكتابة */
+  /* .composer-wrap {
+    @apply group;
+  } */
+  .composer-wrap:focus-within .composer-icon {
+    @apply text-indigo-500;
+  }
+  .composer-wrap:focus-within .composer-input::placeholder {
+    @apply text-gray-400 dark:text-white/50;
+  }
+
+  /* زر الإرسال */
+  .composer-send {
+    @apply h-10 w-10 rounded-xl grid place-items-center
+           bg-indigo-600 text-white
+           hover:bg-indigo-500 active:bg-indigo-700;
+  }
+}
